@@ -103,8 +103,14 @@ public final class PlayerViewModel: ObservableObject {
             willResignActiveObserverToken = nil
         }
         mediaSession.stop()
-        core.destroy()
         isInitialized = false
+        // MPVGLView.dismantleUIView (mpv_render_context_free) runs *after* this
+        // onDisappear; destroying the core synchronously here makes mpv abort
+        // in mp_clients_destroy. Give SwiftUI's disposal a beat to finish.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+            guard let self, !self.isInitialized else { return }
+            self.core.destroy()
+        }
     }
 
     // MARK: - Playback position persistence ("watch later")
