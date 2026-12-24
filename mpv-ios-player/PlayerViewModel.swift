@@ -59,7 +59,13 @@ public final class PlayerViewModel: ObservableObject {
     /// first place).
     private var pausedByInterruption = false
 
-    public init() {}
+    public init() {
+        // Create + initialize mpv here rather than in MPVPlayerView's .onAppear:
+        // the video surface's UIViewRepresentable makeUIView runs while the body
+        // is first evaluated, i.e. before onAppear, and mpv_render_context_create
+        // with an uninitialized core.handle crashes (mp_client_get_global, NULL).
+        start()
+    }
 
     // MARK: - Lifecycle
 
