@@ -10,11 +10,11 @@ public struct MPVConfiguration {
     /// video/out/hwdec/hwdec_ios_gl.m via CVOpenGLESTextureCache), which
     /// gives zero-copy decode-to-texture. "no" disables hw decode entirely;
     /// "auto" lets mpv choose.
-    public var hwdec: String = "videotoolbox"
+    public var hwdec: String = "no"
 
     /// GPU-next is mpv's modern rendering pipeline (libplacebo-backed).
     /// Recommended on Apple platforms since it has first-class Metal support.
-    public var useGpuNext: Bool = true
+    public var useGpuNext: Bool = false
 
     /// Cache settings, analogous to mpv-android's network-caching defaults
     /// for smoother playback over HTTP/HLS sources.
@@ -71,6 +71,7 @@ public struct MPVConfiguration {
         core.setOptionString("hwdec", hwdec)
         core.setOptionString("gpu-api", "opengl")
         core.setOptionString("opengl-es", "yes")
+        core.setOptionString("log-file", NSTemporaryDirectory() + "mpv.log")
 
         if useGpuNext {
             core.setOptionString("vd-lavc-dr", "yes")
