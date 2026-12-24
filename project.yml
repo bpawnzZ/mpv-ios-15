@@ -45,6 +45,19 @@ targets:
       path: mpv-ios-player/Info.plist
       properties:
         UILaunchScreen: {}
+        CFBundleDisplayName: mpv
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        CFBundleURLTypes:
+          - CFBundleURLName: dev.aeoncorex.mpv-ios-player
+            CFBundleURLSchemes: [mpv]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Video
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [public.movie, public.mpeg-4, public.avi, org.matroska.mkv, public.mpeg-2-video]
+        LSSupportsOpeningDocumentsInPlace: true
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
     settings:
       base:
         PRODUCT_NAME: MPVIOSPlayer
