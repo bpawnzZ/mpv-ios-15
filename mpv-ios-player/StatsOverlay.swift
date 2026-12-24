@@ -98,7 +98,7 @@ struct StatsOverlay: View {
         stats = viewModel.currentStats()
         refreshTask = Task {
             while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(1))
+                try? await Task.sleep(nanoseconds: 1000000000)
                 guard !Task.isCancelled else { break }
                 stats = viewModel.currentStats()
             }

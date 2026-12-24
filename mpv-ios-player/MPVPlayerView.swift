@@ -146,7 +146,7 @@ public struct MPVPlayerView: View {
             }
         }
         .statusBarHidden(true)
-        .persistentSystemOverlays(.hidden)
+        .modifier(HideSystemOverlays())
         .onAppear {
             viewModel.start()
             viewModel.loadFile(url.isFileURL ? url.path : url.absoluteString)
@@ -383,7 +383,7 @@ public struct MPVPlayerView: View {
     private func scheduleAutoHide() {
         hideControlsTask?.cancel()
         hideControlsTask = Task {
-            try? await Task.sleep(for: .seconds(4))
+            try? await Task.sleep(nanoseconds: 4000000000)
             guard !Task.isCancelled else { return }
             await MainActor.run {
                 withAnimation(.easeInOut(duration: 0.2)) {
@@ -400,5 +400,16 @@ public struct MPVPlayerView: View {
         let m = (total % 3600) / 60
         let s = total % 60
         return h > 0 ? String(format: "%d:%02d:%02d", h, m, s) : String(format: "%02d:%02d", m, s)
+    }
+}
+
+/// iOS 16-only API, guarded for the iOS 15 build.
+struct HideSystemOverlays: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 16.0, *) {
+            content.persistentSystemOverlays(.hidden)
+        } else {
+            content
+        }
     }
 }

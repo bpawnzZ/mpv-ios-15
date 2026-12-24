@@ -77,8 +77,7 @@ struct PlaylistSheet: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }
                 }
-                ToolbarItem(placement: .topBarLeading) {
-                    if !viewModel.playlist.isEmpty {
+                ToolbarItem(placement: .navigationBarLeading) {
                         Menu {
                             Button {
                                 viewModel.shufflePlaylist()
@@ -93,12 +92,9 @@ struct PlaylistSheet: View {
                         } label: {
                             Image(systemName: "ellipsis.circle")
                         }
-                    }
                 }
-                if !viewModel.playlist.isEmpty {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        EditButton()
-                    }
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    EditButton()
                 }
             }
         }

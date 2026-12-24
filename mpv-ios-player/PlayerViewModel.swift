@@ -680,7 +680,7 @@ extension PlayerViewModel: MPVGestureObserver {
 
     private func scheduleGestureFeedbackFade() {
         Task {
-            try? await Task.sleep(for: .seconds(1))
+            try? await Task.sleep(nanoseconds: 1000000000)
             guard !Task.isCancelled else { return }
             await MainActor.run {
                 self.gestureFeedbackText = nil

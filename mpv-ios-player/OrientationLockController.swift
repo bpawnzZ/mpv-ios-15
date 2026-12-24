@@ -123,6 +123,7 @@ final class OrientationLockController: ObservableObject {
             .first(where: { $0.activationState == .foregroundActive })
         else { return }
 
+        if #available(iOS 16.0, *) {
         windowScene.requestGeometryUpdate(.iOS(interfaceOrientations: currentMask)) { error in
             // Not a fatal error worth surfacing to the user: worst case,
             // the orientation simply doesn't change until the next
@@ -138,6 +139,9 @@ final class OrientationLockController: ObservableObject {
 
         if let rootViewController = windowScene.windows.first(where: { $0.isKeyWindow })?.rootViewController {
             rootViewController.setNeedsUpdateOfSupportedInterfaceOrientations()
+        }
+        } else {
+            UIViewController.attemptRotationToDeviceOrientation()
         }
     }
 }
